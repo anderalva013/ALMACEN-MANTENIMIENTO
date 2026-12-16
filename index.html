@@ -353,7 +353,7 @@
 
     <!-- FILTROS -->
     <div class="filters">
-        <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, código o ubicación...">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, código, Winrest o ubicación...">
         <select id="categoryFilter">
             <option value="all">Todas las familias</option>
         </select>
@@ -529,6 +529,7 @@
             const matchSearch = 
                 String(item.nombre).toLowerCase().includes(searchTerm) ||
                 String(item.id).toLowerCase().includes(searchTerm) ||
+                String(item.winrest || "").toLowerCase().includes(searchTerm) ||
                 String(item.ubicacion).toLowerCase().includes(searchTerm) ||
                 String(item.categoria).toLowerCase().includes(searchTerm) ||
                 String(item.subcategoria).toLowerCase().includes(searchTerm);

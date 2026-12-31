@@ -137,9 +137,9 @@
         </select>
         <select id="stockFilter">
             <option value="all">Todos los stocks</option>
-            <option value="bajo">Stock bajo (≤ Stock Mín)</option>
+            <option value="bajo">Stock bajo (< Stock Mín)</option>
             <option value="medio">Stock medio (entre Mín y Máx)</option>
-            <option value="alto">Stock alto (≥ Stock Máx)</option>
+            <option value="alto">Stock alto (> Stock Máx)</option>
         </select>
         <button class="btn-reset" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
     </div>
@@ -212,8 +212,8 @@
         const max   = Number(item.stockMax) || 0;
 
         if (min === 0 && max === 0) return 'sin';
-        if (stock <= min)           return 'bajo';
-        if (max > 0 && stock >= max) return 'alto';
+        if (stock < min)           return 'bajo';
+        if (max > 0 && stock > max) return 'alto';
         return 'medio';
     }
 
